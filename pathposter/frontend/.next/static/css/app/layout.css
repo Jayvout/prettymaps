@@ -1,0 +1,88 @@
+/*!*************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./app/globals.css ***!
+  \*************************************************************************************************************************************************************************************************************************************************************/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #0f0f12;
+  color: #f4f4f5;
+}
+
+a {
+  color: #ff6b6b;
+}
+
+button {
+  cursor: pointer;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+.card {
+  background: #1a1a1f;
+  border: 1px solid #2a2a32;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn {
+  display: inline-block;
+  background: #ff5e5b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.btn.secondary {
+  background: #2a2a32;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input[type="color"],
+input[type="range"],
+select {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: #a1a1aa;
+  margin-top: 1rem;
+}
+
+.preview {
+  width: 100%;
+  max-width: 640px;
+  border-radius: 12px;
+  border: 1px solid #2a2a32;
+  margin-top: 1rem;
+}
+
+.status {
+  font-size: 0.9rem;
+  color: #a1a1aa;
+}
+
+.error {
+  color: #f87171;
+  margin-top: 0.5rem;
+}
+
