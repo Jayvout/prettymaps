@@ -1,0 +1,10 @@
+.env
+node_modules/
+.next/
+__pycache__/
+*.pyc
+.venv/
+storage/*
+!storage/.gitkeep
+*.egg-info/
+.DS_Store

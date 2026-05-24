@@ -168,7 +168,9 @@ class PolygonPatch(PathPatch):
 # =============================================================================
 
 
-def graph_to_shapely(gdf: gp.GeoDataFrame, width: float = 1.0) -> BaseGeometry:
+def graph_to_shapely(
+    gdf: gp.GeoDataFrame, width: float = 1.0, tag_column: str = "highway"
+) -> BaseGeometry:
     """
     Given a GeoDataFrame containing a graph (street newtork),
     convert them to shapely geometries by applying dilation given by 'width'
@@ -176,29 +178,35 @@ def graph_to_shapely(gdf: gp.GeoDataFrame, width: float = 1.0) -> BaseGeometry:
     Args:
         gdf (gp.GeoDataFrame): input GeoDataFrame containing graph (street network) geometries
         width (float, optional): Line geometries will be dilated by this amount. Defaults to 1..
+        tag_column (str): OSM tag column used for width lookup (highway, waterway, railway).
 
     Returns:
         BaseGeometry: Shapely
     """
+    if gdf.empty or tag_column not in gdf.columns:
+        return GeometryCollection()
 
-    def highway_to_width(highway):
-        if (type(highway) == str) and (highway in width):
-            return width[highway]
-        elif isinstance(highway, Iterable):
-            for h in highway:
+    def tag_to_width(value):
+        if (type(value) == str) and (value in width):
+            return width[value]
+        elif isinstance(value, Iterable):
+            for h in value:
                 if h in width:
                     return width[h]
             return np.nan
         else:
             return np.nan
 
-    # Annotate GeoDataFrame with the width for each highway type
+    gdf = gdf.copy()
     gdf["width"] = (
-        gdf["highway"].map(highway_to_width) if type(width) == dict else width
+        gdf[tag_column].map(tag_to_width) if type(width) == dict else width
     )
 
     # Remove rows with inexistent width
     gdf.drop(gdf[gdf.width.isna()].index, inplace=True)
+
+    if gdf.empty:
+        return GeometryCollection()
 
     with warnings.catch_warnings():
         # Supress shapely.errors.ShapelyDeprecationWarning
@@ -279,8 +287,15 @@ def gdf_to_shapely(
     if not gdf.empty and gdf.crs is not None:
         gdf = ox.projection.project_gdf(gdf)
 
-    if layer in ["streets", "railway", "waterway"]:
-        geometries = graph_to_shapely(gdf, width)
+    _graph_tag_columns = {
+        "streets": "highway",
+        "railway": "railway",
+        "waterway": "waterway",
+    }
+    if layer in _graph_tag_columns:
+        geometries = graph_to_shapely(
+            gdf, width, tag_column=_graph_tag_columns[layer]
+        )
     else:
         geometries = geometries_to_shapely(
             gdf, point_size=point_size, line_width=line_width
